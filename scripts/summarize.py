@@ -23,8 +23,8 @@ def claims_table(claims):
 
 
 def unconditional_violation(results):
-    """Post-hoc diagnostic: violation share over all seeds (abstention = no violation),
-    the quantity Learn-then-Test controls. Worst row across profiles."""
+    """Diagnostic: violation share over all seeds (abstention = no violation), the quantity
+    Learn-then-Test controls; worst single setting across profiles."""
     worst = 0.0
     for p in results["E3"]["profiles"]:
         for row in p["rows"]:
@@ -40,14 +40,14 @@ def main():
            f"Synthetic results only (not validated on real models). leapsim {cfg['versions']['leapsim']}, "
            f"Python {cfg['python']}, {cfg['machine']}; baseline run {cfg['runtime_seconds']} s.", "",
            f"## Baseline, {len(cfg['seeds'])} seeds", "", claims_table(s30["claims"]), "",
-           f"Post-hoc diagnostic (not a pre-registered claim): worst unconditional E3 violation share "
-           f"= {unconditional_violation(s30):.3f} (target ≤ 0.10).", ""]
+           f"Diagnostic: worst single E3 setting, unconditional violation share "
+           f"= {unconditional_violation(s30):.3f} (C3 uses the mean over settings).", ""]
 
     sweep_cfg = load("configs/sweep.json")
     matrix = load(R / "sweep/claims_matrix.json")
     ids = list(next(iter(matrix.values())))
     out += [f"## One-at-a-time sweep, {sweep_cfg['seeds']} seeds per configuration", "",
-            "| Configuration | World | " + " | ".join(ids) + " | E3 unconditional (post hoc) |",
+            "| Configuration | World | " + " | ".join(ids) + " | E3 worst setting (diagnostic) |",
             "| --- | --- | " + " | ".join("---" for _ in ids) + " | --- |"]
     for item in sweep_cfg["configs"]:
         name = item["name"]

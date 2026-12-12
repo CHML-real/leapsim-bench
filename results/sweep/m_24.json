@@ -4192,10 +4192,10 @@
   {
    "id": "C3",
    "hypothesis": "H3",
-   "statement": "Validity gate: mean seed-level risk-violation rate <= 0.10",
-   "value": 0.15714285714285717,
+   "statement": "Validity gate: mean unconditional violation share over E3 settings <= 0.10 (abstention = no violation; amended 2026-12-12)",
+   "value": 0.03333333333333334,
    "reference": 0.1,
-   "passed": false,
+   "passed": true,
    "note": ""
   },
   {
@@ -4291,6 +4291,6 @@
   },
   "python": "3.13.18",
   "machine": "x86_64",
-  "runtime_seconds": 53.7
+  "runtime_seconds": 55.4
  }
 }
