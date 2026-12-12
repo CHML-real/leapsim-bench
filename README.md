@@ -1,5 +1,7 @@
 # leapsim-bench
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Benchmark runs of [leapsim](https://github.com/CHML-real/leapsim): the stage-3 results (30 seeds, a one-at-a-time
 sensitivity sweep, and the E6b calibration ablation), with a lock for the runtime dependencies.
 
@@ -11,7 +13,9 @@ See [results/SUMMARY.md](results/SUMMARY.md) for the tables.
 
 ## Reproduce
 
-The checked-in results were regenerated on Python 3.12.16 (x86_64).
+The checked-in results were regenerated on Python 3.12.16 (x86_64). The pinned commits have the same
+package code as the PyPI releases leapsim 0.2.0 and epistemic-space, kledger, epistemic-gate and duens 0.1.1;
+only the version strings differ.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -49,6 +53,17 @@ the locked dependencies.
 | `results/seeds30/` | baseline world, seeds 0–29 |
 | `results/sweep/` | one file per configuration and `claims_matrix.json` |
 | `results/e6b_ablation/` | E6b with and without temperature-calibrated MDL gains |
+
+## Related packages
+
+| Package | Role |
+| --- | --- |
+| [epistemic-space](https://pypi.org/project/epistemic-space/) | shared types: predictive simplex, partition lattice, prompt lattice, five-axis outcome, cost ledger |
+| [kledger](https://pypi.org/project/kledger/) | two-store knowledge ledger with an append-only event log |
+| [epistemic-gate](https://pypi.org/project/epistemic-gate/) | validity gate, efficiency frontier and ontology gate on a MAPIE backend |
+| [duens](https://pypi.org/project/duens/) | dual ensembles, error-correlation estimates and minority hypotheses |
+| [leapsim](https://pypi.org/project/leapsim/) | simulation testbed built on the four packages above |
+| **leapsim-bench** (this package) | benchmark runs and result files (GitHub only) |
 
 ## Contributors
 
