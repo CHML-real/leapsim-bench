@@ -1,0 +1,93 @@
+{
+ "baseline": {
+  "C1a": true,
+  "C1b": true,
+  "C2": true,
+  "C3": true,
+  "C4a": true,
+  "C4b": true,
+  "C5a": true,
+  "C5b": true,
+  "C5c": true,
+  "C6": true,
+  "C6b": true
+ },
+ "signal_1.5": {
+  "C1a": true,
+  "C1b": true,
+  "C2": true,
+  "C3": true,
+  "C4a": true,
+  "C4b": true,
+  "C5a": true,
+  "C5b": true,
+  "C5c": true,
+  "C6": true,
+  "C6b": true
+ },
+ "signal_3.5": {
+  "C1a": true,
+  "C1b": true,
+  "C2": true,
+  "C3": true,
+  "C4a": true,
+  "C4b": true,
+  "C5a": true,
+  "C5b": true,
+  "C5c": true,
+  "C6": true,
+  "C6b": true
+ },
+ "known_0.3": {
+  "C1a": true,
+  "C1b": true,
+  "C2": true,
+  "C3": true,
+  "C4a": true,
+  "C4b": true,
+  "C5a": true,
+  "C5b": true,
+  "C5c": true,
+  "C6": true,
+  "C6b": true
+ },
+ "known_0.7": {
+  "C1a": true,
+  "C1b": true,
+  "C2": true,
+  "C3": true,
+  "C4a": true,
+  "C4b": true,
+  "C5a": true,
+  "C5b": true,
+  "C5c": true,
+  "C6": true,
+  "C6b": true
+ },
+ "m_12": {
+  "C1a": true,
+  "C1b": true,
+  "C2": true,
+  "C3": true,
+  "C4a": true,
+  "C4b": true,
+  "C5a": true,
+  "C5b": true,
+  "C5c": true,
+  "C6": true,
+  "C6b": true
+ },
+ "m_24": {
+  "C1a": true,
+  "C1b": true,
+  "C2": true,
+  "C3": false,
+  "C4a": true,
+  "C4b": true,
+  "C5a": true,
+  "C5b": true,
+  "C5c": true,
+  "C6": true,
+  "C6b": true
+ }
+}

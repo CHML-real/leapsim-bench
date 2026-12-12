@@ -1,0 +1,13 @@
+{
+ "description": "One-at-a-time sweep around the baseline world (k=24, m=16, signal=2.5, known_frac=0.5).",
+ "seeds": 10,
+ "configs": [
+  {"name": "baseline", "world_kw": {}},
+  {"name": "signal_1.5", "world_kw": {"signal": 1.5}},
+  {"name": "signal_3.5", "world_kw": {"signal": 3.5}},
+  {"name": "known_0.3", "world_kw": {"known_frac": 0.3}},
+  {"name": "known_0.7", "world_kw": {"known_frac": 0.7}},
+  {"name": "m_12", "world_kw": {"m": 12}},
+  {"name": "m_24", "world_kw": {"m": 24}}
+ ]
+}
