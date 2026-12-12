@@ -3,3 +3,14 @@ epistemic-space @ git+https://github.com/CHML-real/epistemic-space.git@f1e3bb0b2
 kledger @ git+https://github.com/CHML-real/kledger.git@a8e1743fdb756f21357fe7ffc6efffc356f488b1
 epistemic-gate @ git+https://github.com/CHML-real/epistemic-gate.git@33cf347218ee4e384bd853eef1ff5b04d51f83f3
 duens @ git+https://github.com/CHML-real/duens.git@ad56ea5a6a93e8febf023585a149800093a50afc
+
+# Direct and transitive runtime dependencies for Python 3.12/3.13.
+cloudpickle==3.1.3
+filelock==4.5.1
+joblib==1.6.0
+mapie==1.6.0
+narwhals==2.31.0
+numpy==2.5.5
+scikit-learn==1.10.0
+scipy==1.18.1
+threadpoolctl==3.8.0

@@ -1,6 +1,8 @@
 # leapsim-bench summary
 
-Synthetic results only (not validated on real models). leapsim 0.2.0.dev0, Python 3.13.18, x86_64; baseline run 156.7 s.
+Synthetic results only. leapsim commit `30ba9656291d`, on Python 3.12.16 (x86_64). The baseline took 215.6 s.
+
+C3 was amended after the initial sweep (see [decision log](../docs/dev/decisions.md)). The main C3 column uses the amended definition. Original C3 averages the conditional violation rates over settings with admissions, using the original 0.10 limit. Both scores below use the same synthetic observations.
 
 ## Baseline, 30 seeds
 
@@ -18,21 +20,23 @@ Synthetic results only (not validated on real models). leapsim 0.2.0.dev0, Pytho
 | C6 | H6 | MDL split choice beats budget-matched random splitting in held-out accuracy | 0.400 | 0.392 | pass |
 | C6b | H6 | Bidirectional MDL ends closer (VI) to the true ontology than split-only or random | 0.003 | 0.337 | pass |
 
-Diagnostic: worst single E3 setting, unconditional violation share = 0.067 (C3 uses the mean over settings).
+Original C3 was 0.005 (pass). The worst single-setting unconditional E3 violation share was 0.067. Mean test coverage across settings was 15.5%.
 
 ## One-at-a-time sweep, 10 seeds per configuration
 
-| Configuration | World | C1a | C1b | C2 | C3 | C4a | C4b | C5a | C5b | C5c | C6 | C6b | E3 worst setting (diagnostic) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | baseline | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.10 |
-| signal_1.5 | signal=1.5 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.00 |
-| signal_3.5 | signal=3.5 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.00 |
-| known_0.3 | known_frac=0.3 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.10 |
-| known_0.7 | known_frac=0.7 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.10 |
-| m_12 | m=12 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.00 |
-| m_24 | m=24 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.10 |
+| Configuration | World | C1a | C1b | C2 | C3 | C4a | C4b | C5a | C5b | C5c | C6 | C6b | Original C3 | E3 worst setting | Mean E3 coverage |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline | baseline | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.005 (pass) | 0.10 | 16.2% |
+| signal_1.5 | signal=1.5 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.000 (pass) | 0.00 | 6.0% |
+| signal_3.5 | signal=3.5 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.000 (pass) | 0.00 | 18.5% |
+| known_0.3 | known_frac=0.3 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.021 (pass) | 0.10 | 15.6% |
+| known_0.7 | known_frac=0.7 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.010 (pass) | 0.10 | 17.0% |
+| m_12 | m=12 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.000 (pass) | 0.00 | 13.1% |
+| m_24 | m=24 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | 0.157 (**FAIL**) | 0.10 | 16.4% |
 
-## E6b: temperature calibration of MDL gains (final round, mean over seeds)
+## E6b temperature calibration of MDL gains (30 seeds, 74.3 s)
+
+Final round, mean over seeds.
 
 | Calibrated | Policy | VI to true ontology | Groups (true 18) | Twins merged (of 6) | False merged pairs | Held-out accuracy |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,4 +48,3 @@ Diagnostic: worst single E3 setting, unconditional violation share = 0.067 (C3 u
 | False | mdl_split_only | 0.402 | 22.7 | 0.2 | 1.1 | 0.346 |
 | False | no_change | 1.020 | 12.0 | 0.2 | 11.8 | 0.186 |
 | False | always_random | 0.347 | 24.0 | 0.0 | 0.0 | 0.350 |
-

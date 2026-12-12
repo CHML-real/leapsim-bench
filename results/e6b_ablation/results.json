@@ -1624,7 +1624,8 @@
   ]
  },
  "config": {
-  "schema_version": 2,
+  "schema_version": 3,
+  "experiment": "e6b_ablation",
   "seeds": [
    0,
    1,
@@ -1659,17 +1660,30 @@
   ],
   "world_kw": {},
   "versions": {
-   "leapsim": "0.2.0.dev0",
-   "epistemic-space": "0.1.0",
-   "kledger": "0.1.0",
-   "epistemic-gate": "0.1.0",
+   "cloudpickle": "3.1.3",
    "duens": "0.1.0",
+   "epistemic-gate": "0.1.0",
+   "epistemic-space": "0.1.0",
+   "filelock": "4.5.1",
+   "joblib": "1.6.0",
+   "kledger": "0.1.0",
+   "leapsim": "0.2.0.dev0",
    "mapie": "1.6.0",
+   "narwhals": "2.31.0",
    "numpy": "2.5.5",
-   "scipy": "1.18.1"
+   "scikit-learn": "1.10.0",
+   "scipy": "1.18.1",
+   "threadpoolctl": "3.8.0"
   },
-  "python": "3.13.18",
+  "commits": {
+   "duens": "ad56ea5a6a93e8febf023585a149800093a50afc",
+   "epistemic-gate": "33cf347218ee4e384bd853eef1ff5b04d51f83f3",
+   "epistemic-space": "f1e3bb0b2e1c7c3ceea3ecfd532fe1a45dbc63f7",
+   "kledger": "a8e1743fdb756f21357fe7ffc6efffc356f488b1",
+   "leapsim": "30ba9656291d56c86a5be1baf70db7ee44828884"
+  },
+  "python": "3.12.16",
   "machine": "x86_64",
-  "runtime_seconds": 0.0
+  "runtime_seconds": 74.322322
  }
 }

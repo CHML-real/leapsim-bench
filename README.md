@@ -1,32 +1,49 @@
 # leapsim-bench
 
 Benchmark runs of [leapsim](https://github.com/CHML-real/leapsim): the stage-3 results (30 seeds, a one-at-a-time
-sensitivity sweep, and the E6b calibration ablation), with the exact package versions that produced them.
+sensitivity sweep, and the E6b calibration ablation), with a lock for the runtime dependencies.
 
-All results are **synthetic**. They test the simulator's pre-registered claims (`leapsim.claims`, C1a–C6b);
-they are not validation on real language models (planned experiment E7).
+All results are **synthetic**. They test the simulator claims in `leapsim.claims` (C1a–C6b).
+C3 was amended after the initial sweep. The summary reports both definitions using the same observations.
+Validation on real language models is planned as E7.
 
 See [results/SUMMARY.md](results/SUMMARY.md) for the tables.
 
 ## Reproduce
 
+The checked-in results were regenerated on Python 3.12.16 (x86_64).
+
 ```bash
 python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
-python -m pip install -r requirements.txt           # pinned commits of leapsim and its four sibling packages
+python -m pip install -r requirements.txt           # pinned Git commits and runtime package versions
 python scripts/run_seeds.py --seeds 30              # ~2.5 min on 2 CPU cores  -> results/seeds30/
 python scripts/run_sweep.py                         # ~6 min                    -> results/sweep/
 python scripts/run_e6b_ablation.py                  # ~40 s                     -> results/e6b_ablation/
 python scripts/summarize.py                         #                           -> results/SUMMARY.md
 ```
 
-Every result file records the seeds, world parameters, package versions, Python version and runtime.
-Undefined statistics are JSON `null`.
+Each experiment result records the seeds, world overrides, installed package versions and Git commits,
+Python version, machine architecture, and elapsed runtime. Undefined statistics are JSON `null`.
+
+Use `run_sweep.py --only NAME` to refresh one or more configurations under the same conditions. A
+partial sweep can start in an empty output directory. Existing unselected results must match the
+requested seeds, world overrides, and environment. After changing these conditions, run the
+entire sweep or use a fresh output directory. The summary requires a complete sweep and verifies
+the claims matrix against the underlying results. Baseline and ablation must use the same seeds.
+
+The runners support `--out`. For results in a separate directory with the same layout, use
+`summarize.py --results DIRECTORY`. Pass the same `--config` to the sweep and summary when using
+a custom configuration. Historical schema-2 results are available at commit `0c7a15b`. Regenerate
+them with the current runners to use them in the current summary.
+
+Run the workflow regression tests with `python -m unittest discover -s tests -v` after installing
+the locked dependencies.
 
 ## Layout
 
 | Path | Content |
 | --- | --- |
-| `requirements.txt` | pinned commits: leapsim, epistemic-space, kledger, epistemic-gate, duens |
+| `requirements.txt` | pinned Git commits and Python runtime dependencies |
 | `configs/sweep.json` | sweep configurations (signal, known class share, context size) |
 | `scripts/` | runners and the summary writer |
 | `results/seeds30/` | baseline world, seeds 0–29 |

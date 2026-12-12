@@ -1396,7 +1396,7 @@
    "registered_alternatives_per_prompt": 2.49125,
    "unanimous_rate": 0.04395,
    "unanimous_acc": 0.6711890759443813,
-   "agree_acc_corr": 0.3137058351789676,
+   "agree_acc_corr": 0.31370583517896755,
    "mean_candidates": 3.2330999999999994,
    "error_rho_bar": 0.23081036442299604,
    "n_eff": 2.629753977769945
@@ -1415,7 +1415,7 @@
    "registered_alternatives_per_prompt": 2.794,
    "unanimous_rate": 0.0241,
    "unanimous_acc": 0.7430934423781126,
-   "agree_acc_corr": 0.36452689445144404,
+   "agree_acc_corr": 0.3645268944514443,
    "mean_candidates": 3.5224,
    "error_rho_bar": 0.1918525088742909,
    "n_eff": 2.838481095110411
@@ -1453,7 +1453,7 @@
    "registered_alternatives_per_prompt": 2.3441,
    "unanimous_rate": 0.05465,
    "unanimous_acc": 0.587011326315811,
-   "agree_acc_corr": 0.2695479030502813,
+   "agree_acc_corr": 0.26954790305028137,
    "mean_candidates": 3.14955,
    "error_rho_bar": 0.3069895534450088,
    "n_eff": 2.2486606113646026
@@ -1472,7 +1472,7 @@
    "registered_alternatives_per_prompt": 1.2767,
    "unanimous_rate": 0.26155,
    "unanimous_acc": 0.4201260806094968,
-   "agree_acc_corr": 0.20759868640314788,
+   "agree_acc_corr": 0.20759868640314777,
    "mean_candidates": 2.1550000000000002,
    "error_rho_bar": 0.5356950367881215,
    "n_eff": 1.6048135293376915
@@ -1491,7 +1491,7 @@
    "registered_alternatives_per_prompt": 1.8189499999999998,
    "unanimous_rate": 0.11564999999999999,
    "unanimous_acc": 0.4607282303673954,
-   "agree_acc_corr": 0.1726487771759686,
+   "agree_acc_corr": 0.17264877717596847,
    "mean_candidates": 2.7075,
    "error_rho_bar": 0.4483359952959831,
    "n_eff": 1.7922562796203572
@@ -4263,7 +4263,8 @@
   }
  ],
  "config": {
-  "schema_version": 2,
+  "schema_version": 3,
+  "experiment": "full",
   "seeds": [
    0,
    1,
@@ -4280,17 +4281,30 @@
    "signal": 3.5
   },
   "versions": {
-   "leapsim": "0.2.0.dev0",
-   "epistemic-space": "0.1.0",
-   "kledger": "0.1.0",
-   "epistemic-gate": "0.1.0",
+   "cloudpickle": "3.1.3",
    "duens": "0.1.0",
+   "epistemic-gate": "0.1.0",
+   "epistemic-space": "0.1.0",
+   "filelock": "4.5.1",
+   "joblib": "1.6.0",
+   "kledger": "0.1.0",
+   "leapsim": "0.2.0.dev0",
    "mapie": "1.6.0",
+   "narwhals": "2.31.0",
    "numpy": "2.5.5",
-   "scipy": "1.18.1"
+   "scikit-learn": "1.10.0",
+   "scipy": "1.18.1",
+   "threadpoolctl": "3.8.0"
   },
-  "python": "3.13.18",
+  "commits": {
+   "duens": "ad56ea5a6a93e8febf023585a149800093a50afc",
+   "epistemic-gate": "33cf347218ee4e384bd853eef1ff5b04d51f83f3",
+   "epistemic-space": "f1e3bb0b2e1c7c3ceea3ecfd532fe1a45dbc63f7",
+   "kledger": "a8e1743fdb756f21357fe7ffc6efffc356f488b1",
+   "leapsim": "30ba9656291d56c86a5be1baf70db7ee44828884"
+  },
+  "python": "3.12.16",
   "machine": "x86_64",
-  "runtime_seconds": 52.4
+  "runtime_seconds": 93.427628
  }
 }
