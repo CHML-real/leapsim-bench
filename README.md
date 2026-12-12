@@ -1,6 +1,6 @@
 # leapsim-bench
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-leapsim--bench-yellow)](https://huggingface.co/datasets/CHML-real/leapsim-bench) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Benchmark runs of [leapsim](https://github.com/CHML-real/leapsim): the stage-3 results (30 seeds, a one-at-a-time
 sensitivity sweep, and the E6b calibration ablation), with a lock for the runtime dependencies.
@@ -9,7 +9,14 @@ All results are **synthetic**. They test the simulator claims in `leapsim.claims
 C3 was amended after the initial sweep. The summary reports both definitions using the same observations.
 Validation on real language models is planned as E7.
 
-See [results/SUMMARY.md](results/SUMMARY.md) for the tables.
+See [results/SUMMARY.md](results/SUMMARY.md) for the tables. The same result files are published as the
+Hugging Face dataset [CHML-real/leapsim-bench](https://huggingface.co/datasets/CHML-real/leapsim-bench).
+
+```python
+from huggingface_hub import hf_hub_download
+
+path = hf_hub_download("CHML-real/leapsim-bench", "results/seeds30/results.json", repo_type="dataset")
+```
 
 ## Reproduce
 
@@ -53,6 +60,9 @@ the locked dependencies.
 | `results/seeds30/` | baseline world, seeds 0–29 |
 | `results/sweep/` | one file per configuration and `claims_matrix.json` |
 | `results/e6b_ablation/` | E6b with and without temperature-calibrated MDL gains |
+| `tests/` | regression tests for result reuse and the summary |
+| `hf/README.md` | dataset card for the Hugging Face copy |
+| `.github/workflows/hf-upload.yml` | manual upload of `results/`, `configs/` and `requirements.txt` to Hugging Face (secret `HF_TOKEN`) |
 
 ## Related packages
 
@@ -63,7 +73,7 @@ the locked dependencies.
 | [epistemic-gate](https://pypi.org/project/epistemic-gate/) | validity gate, efficiency frontier and ontology gate on a MAPIE backend |
 | [duens](https://pypi.org/project/duens/) | dual ensembles, error-correlation estimates and minority hypotheses |
 | [leapsim](https://pypi.org/project/leapsim/) | simulation testbed built on the four packages above |
-| **leapsim-bench** (this package) | benchmark runs and result files (GitHub only) |
+| **leapsim-bench** (this repository) | benchmark runs; results also on [Hugging Face](https://huggingface.co/datasets/CHML-real/leapsim-bench) |
 
 ## Contributors
 
