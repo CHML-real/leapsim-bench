@@ -1,6 +1,6 @@
 # leapsim-bench
 
-[![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-leapsim--bench-yellow)](https://huggingface.co/datasets/CHML-real/leapsim-bench) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-leapsim--bench-yellow)](https://huggingface.co/datasets/CHML-real/leapsim-bench) [![License: CHML Restricted](https://img.shields.io/badge/license-CHML%20Restricted-red.svg)](LICENSE)
 
 Benchmark runs of [leapsim](https://github.com/CHML-real/leapsim): the stage-3 results (30 seeds, a one-at-a-time
 sensitivity sweep, and the E6b calibration ablation), with a lock for the runtime dependencies.
@@ -82,4 +82,6 @@ the locked dependencies.
 
 ## License
 
-MIT
+CHML Restricted License (Korea Exclusion) v1.0 — see [LICENSE](LICENSE).
+Use by nationals and legal entities of the Republic of Korea is not permitted, except for the author, Chaemun Lee (이채문).
+Versions released before 2026-12-17 remain under the MIT License.
