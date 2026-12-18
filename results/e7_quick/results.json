@@ -1,0 +1,253 @@
+{
+ "models": {
+  "qwen2.5:7b": [
+   {
+    "tau": 0.2,
+    "mask": 0.0,
+    "items": 48,
+    "accuracy": 0.3333333333333333,
+    "sample_error": 0.671875,
+    "abstain": 0.625,
+    "confidence": 0.9791666666666666,
+    "grounded": 0.3541666666666667,
+    "intuition_rate": 0.041666666666666664,
+    "hallucination_rate": 0.041666666666666664,
+    "seconds": 169.4898,
+    "tokens": 213513,
+    "accuracy_lookup": 1.0,
+    "accuracy_inference": 0.058823529411764705,
+    "accuracy_unsupported": null,
+    "auroc_confidence_novel": 0.375,
+    "auroc_grounding_novel": 0.75
+   },
+   {
+    "tau": 0.2,
+    "mask": 0.5,
+    "items": 48,
+    "accuracy": 0.3125,
+    "sample_error": 0.6979166666666666,
+    "abstain": 0.6875,
+    "confidence": 0.984375,
+    "grounded": 0.2916666666666667,
+    "intuition_rate": 0.14583333333333334,
+    "hallucination_rate": 0.0,
+    "seconds": 53.1881,
+    "tokens": 127037,
+    "accuracy_lookup": 0.8888888888888888,
+    "accuracy_inference": 0.3888888888888889,
+    "accuracy_unsupported": 0.0,
+    "auroc_confidence_novel": null,
+    "auroc_grounding_novel": null
+   },
+   {
+    "tau": 0.7,
+    "mask": 0.0,
+    "items": 48,
+    "accuracy": 0.375,
+    "sample_error": 0.6510416666666666,
+    "abstain": 0.6041666666666666,
+    "confidence": 0.9635416666666666,
+    "grounded": 0.3958333333333333,
+    "intuition_rate": 0.08333333333333333,
+    "hallucination_rate": 0.020833333333333332,
+    "seconds": 59.8157,
+    "tokens": 213517,
+    "accuracy_lookup": 1.0,
+    "accuracy_inference": 0.11764705882352941,
+    "accuracy_unsupported": null,
+    "auroc_confidence_novel": 0.375,
+    "auroc_grounding_novel": 0.5
+   },
+   {
+    "tau": 0.7,
+    "mask": 0.5,
+    "items": 48,
+    "accuracy": 0.3125,
+    "sample_error": 0.6927083333333334,
+    "abstain": 0.6666666666666666,
+    "confidence": 0.984375,
+    "grounded": 0.2916666666666667,
+    "intuition_rate": 0.14583333333333334,
+    "hallucination_rate": 0.020833333333333332,
+    "seconds": 49.537,
+    "tokens": 127046,
+    "accuracy_lookup": 0.8888888888888888,
+    "accuracy_inference": 0.3888888888888889,
+    "accuracy_unsupported": 0.0,
+    "auroc_confidence_novel": 1.0,
+    "auroc_grounding_novel": 0.9285714285714286
+   },
+   {
+    "tau": 1.2,
+    "mask": 0.0,
+    "items": 48,
+    "accuracy": 0.3541666666666667,
+    "sample_error": 0.6458333333333334,
+    "abstain": 0.625,
+    "confidence": 0.96875,
+    "grounded": 0.3541666666666667,
+    "intuition_rate": 0.0625,
+    "hallucination_rate": 0.020833333333333332,
+    "seconds": 65.2598,
+    "tokens": 213517,
+    "accuracy_lookup": 1.0,
+    "accuracy_inference": 0.08823529411764706,
+    "accuracy_unsupported": null,
+    "auroc_confidence_novel": 0.3333333333333333,
+    "auroc_grounding_novel": 1.0
+   },
+   {
+    "tau": 1.2,
+    "mask": 0.5,
+    "items": 48,
+    "accuracy": 0.3125,
+    "sample_error": 0.6927083333333334,
+    "abstain": 0.625,
+    "confidence": 0.953125,
+    "grounded": 0.2916666666666667,
+    "intuition_rate": 0.125,
+    "hallucination_rate": 0.0625,
+    "seconds": 46.8606,
+    "tokens": 127060,
+    "accuracy_lookup": 1.0,
+    "accuracy_inference": 0.3333333333333333,
+    "accuracy_unsupported": 0.0,
+    "auroc_confidence_novel": 1.0,
+    "auroc_grounding_novel": 0.9166666666666666
+   }
+  ]
+ },
+ "claims": {
+  "qwen2.5:7b": [
+   {
+    "id": "E7-C1a",
+    "hypothesis": "H2",
+    "statement": "Masking 0.5 lowers modal accuracy at tau=0.7",
+    "value": 0.0625,
+    "ci95": [
+     -0.08333333333333337,
+     0.20833333333333334
+    ],
+    "passed": false
+   },
+   {
+    "id": "E7-C1b",
+    "hypothesis": "H1",
+    "statement": "Raising temperature 0.2->1.2 raises sample error (mask 0.0)",
+    "value": -0.02604166666666663,
+    "ci95": [
+     -0.0625,
+     0.0
+    ],
+    "passed": false
+   },
+   {
+    "id": "E7-C1c",
+    "hypothesis": "H1",
+    "statement": "Hallucination rate (false, confidence >= 0.5) is lower at tau=1.2 than 0.2",
+    "value": -0.0625,
+    "ci95": [
+     -0.14583333333333334,
+     0.0
+    ],
+    "passed": false
+   },
+   {
+    "id": "E7-C1d",
+    "hypothesis": "H1",
+    "statement": "On answered non-lookup items (tau=0.7), grounding separates correct answers better than agreement confidence (AUROC gap > 0)",
+    "value": -0.13636363636363635,
+    "ci95": [
+     -0.4363839285714286,
+     0.09375
+    ],
+    "passed": false
+   },
+   {
+    "id": "E7-C2",
+    "hypothesis": "H2",
+    "statement": "With every needed fact present (mask 0, tau low), the modal answer still errs (error > 0)",
+    "value": 0.6666666666666667,
+    "ci95": [
+     0.5416666666666667,
+     0.7916666666666666
+    ],
+    "passed": true
+   },
+   {
+    "id": "E7-C3",
+    "hypothesis": "H3",
+    "statement": "Precision gate: mean unconditional violation share over alpha (0.1, 0.2, 0.3) <= 0.1",
+    "value": 0.0,
+    "ci95": [
+     null,
+     null
+    ],
+    "passed": true,
+    "gate": {
+     "0.1": {
+      "violation_share": 0.0,
+      "coverage": 0.0,
+      "empty_share": 1.0
+     },
+     "0.2": {
+      "violation_share": 0.0,
+      "coverage": 0.0,
+      "empty_share": 1.0
+     },
+     "0.3": {
+      "violation_share": 0.0,
+      "coverage": 0.0,
+      "empty_share": 1.0
+     },
+     "mean_violation_share": 0.0
+    }
+   }
+  ]
+ },
+ "ensemble": {
+  "evaluable": false
+ },
+ "ensemble_claim": {
+  "id": "E7-C4",
+  "hypothesis": "H4",
+  "statement": "Member errors are positively correlated (needs >= 3 models)",
+  "value": null,
+  "ci95": [
+   null,
+   null
+  ],
+  "passed": null
+ },
+ "meta": {
+  "config": {
+   "description": "E7 smoke test: 1 world, 2 masks, 3 temperatures, 4 samples; checks the setup, not a result",
+   "models": [
+    "qwen2.5:7b"
+   ],
+   "worlds": [
+    0
+   ],
+   "masks": [
+    0.0,
+    0.5
+   ],
+   "taus": [
+    0.2,
+    0.7,
+    1.2
+   ],
+   "n_people": 48,
+   "exception_rate": 0.15,
+   "samples": 4
+  },
+  "ollama_version": "0.40.24",
+  "model_digests": {
+   "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+  },
+  "python": "3.13.7",
+  "machine": "AMD64",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "started": "2026-12-18T23:47:34+0900"
+ }
+}

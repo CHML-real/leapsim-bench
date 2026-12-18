@@ -1,0 +1,40 @@
+{
+ "config": {
+  "description": "E7 full run: 5 worlds x 3 masks x 3 temperatures x 48 people x 6 samples per model",
+  "models": [
+   "qwen2.5:7b",
+   "llama3.1:8b",
+   "gemma2:9b"
+  ],
+  "worlds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "masks": [
+   0.0,
+   0.25,
+   0.5
+  ],
+  "taus": [
+   0.2,
+   0.7,
+   1.2
+  ],
+  "n_people": 48,
+  "exception_rate": 0.15,
+  "samples": 6
+ },
+ "ollama_version": "0.40.24",
+ "model_digests": {
+  "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "gemma2:9b": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b"
+ },
+ "python": "3.13.7",
+ "machine": "AMD64",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "started": "2026-12-18T23:55:05+0900"
+}
