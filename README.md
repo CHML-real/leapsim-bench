@@ -62,6 +62,9 @@ python scripts/run_e7.py                         # full run -> results/e7/ (12,9
 python scripts/analyze_e7.py                     # -> results/e7/results.json and SUMMARY.md
 ```
 
+On Windows, `scripts/windows/run_e7.bat` does all of this in one double-click (clone or update into
+`%USERPROFILE%\leapsim-bench`, install, pull the three models, smoke test, full run, summaries).
+
 The runner appends one line per sample to `samples.jsonl` and skips samples already there, so
 it can be stopped and restarted. `--models` runs a subset; models can be added to the same run
 later. `run_meta.json` records the config, the Ollama version and the model digests.
