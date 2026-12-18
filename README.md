@@ -62,8 +62,10 @@ python scripts/run_e7.py                         # full run -> results/e7/ (12,9
 python scripts/analyze_e7.py                     # -> results/e7/results.json and SUMMARY.md
 ```
 
-On Windows, `scripts/windows/run_e7.bat` does all of this in one double-click (clone or update into
-`%USERPROFILE%\leapsim-bench`, install, pull the three models, smoke test, full run, summaries).
+On Windows, `scripts/windows/run_e7.bat` does all of this in one double-click without installing anything
+system-wide: it clones or updates `%USERPROFILE%\leapsim-bench`, creates `.venv`, downloads a portable
+Ollama and the three models into `.ollama` (about 17 GB), serves it on port 11435, runs the smoke test
+and the full run, and stops that Ollama at the end. Deleting the folder removes everything.
 
 The runner appends one line per sample to `samples.jsonl` and skips samples already there, so
 it can be stopped and restarted. `--models` runs a subset; models can be added to the same run
