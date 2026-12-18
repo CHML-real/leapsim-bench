@@ -1,0 +1,12 @@
+{
+  "description": "E7 round 2 (E7b): new worlds 5-9, masks 0 and 0.5, temperatures 0.2/1.0/2.0, unknown allowed or forced guess, 5 samples per item",
+  "claims": "e7b",
+  "models": ["qwen2.5:7b", "llama3.1:8b", "gemma2:9b"],
+  "worlds": [5, 6, 7, 8, 9],
+  "masks": [0.0, 0.5],
+  "taus": [0.2, 1.0, 2.0],
+  "allow_unknown": [true, false],
+  "n_people": 48,
+  "exception_rate": 0.15,
+  "samples": 5
+}

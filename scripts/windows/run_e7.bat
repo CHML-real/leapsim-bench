@@ -12,6 +12,11 @@ where python >nul 2>nul || (echo [!] python is not installed. & goto :end)
 
 if exist "%REPO%\.git" (
   echo === Updating %REPO%
+  for %%D in (e7 e7_quick) do (
+    if exist "%REPO%\results\%%D" (
+      git -C "%REPO%" ls-files --error-unmatch "results/%%D/SUMMARY.md" >nul 2>nul || move "%REPO%\results\%%D" "%REPO%\results\%%D_local" >nul
+    )
+  )
   git -C "%REPO%" pull --ff-only || goto :end
 ) else (
   echo === Cloning into %REPO%

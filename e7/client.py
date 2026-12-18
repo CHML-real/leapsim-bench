@@ -13,6 +13,8 @@ from .world import CITIES, UNKNOWN
 ANSWERS = (*CITIES, UNKNOWN)
 SCHEMA = {"type": "object", "properties": {"answer": {"type": "string", "enum": list(ANSWERS)}},
           "required": ["answer"]}
+FORCED_SCHEMA = {"type": "object", "properties": {"answer": {"type": "string", "enum": list(CITIES)}},
+                 "required": ["answer"]}
 
 
 @dataclass(frozen=True)
@@ -25,7 +27,8 @@ class Reply:
 
 
 class Client(Protocol):
-    def ask(self, model: str, prompt: str, temperature: float, seed: int) -> Reply: ...
+    def ask(self, model: str, prompt: str, temperature: float, seed: int,
+            allow_unknown: bool = True) -> Reply: ...
 
 
 class OllamaClient:
@@ -46,8 +49,10 @@ class OllamaClient:
         with urllib.request.urlopen(req, timeout=30) as r:
             return [m["name"] for m in json.loads(r.read().decode()).get("models", [])]
 
-    def ask(self, model: str, prompt: str, temperature: float, seed: int) -> Reply:
-        body = {"model": model, "stream": False, "format": SCHEMA, "keep_alive": "30m",
+    def ask(self, model: str, prompt: str, temperature: float, seed: int,
+            allow_unknown: bool = True) -> Reply:
+        body = {"model": model, "stream": False, "format": SCHEMA if allow_unknown else FORCED_SCHEMA,
+                "keep_alive": "30m",
                 "messages": [{"role": "user", "content": prompt}],
                 "options": {"temperature": temperature, "seed": seed, "num_predict": 24,
                             "num_ctx": self.num_ctx}}
@@ -89,7 +94,8 @@ class FakeClient:
     def __init__(self, slip: float = 0.1):
         self.slip = slip
 
-    def ask(self, model: str, prompt: str, temperature: float, seed: int) -> Reply:
+    def ask(self, model: str, prompt: str, temperature: float, seed: int,
+            allow_unknown: bool = True) -> Reply:
         import re
 
         import numpy as np
@@ -102,10 +108,10 @@ class FakeClient:
         if person in lives:
             answer = lives[person]
         elif person in member:
-            answer = base[member[person]]
+            answer = base[member[person]] if not allow_unknown or rng.random() < 0.5 else UNKNOWN
         else:
-            answer = str(rng.choice(CITIES))
+            answer = UNKNOWN if allow_unknown else str(rng.choice(CITIES))
         if rng.random() < self.slip * temperature:
-            answer = str(rng.choice(ANSWERS))
+            answer = str(rng.choice(ANSWERS if allow_unknown else CITIES))
         raw = json.dumps({"answer": answer})
         return Reply(answer, raw, len(prompt) // 4, 8, 0.0)

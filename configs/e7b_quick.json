@@ -1,0 +1,12 @@
+{
+  "description": "E7b smoke test: 1 world, one model, 3 samples; checks the setup, not a result",
+  "claims": "e7b",
+  "models": ["qwen2.5:7b"],
+  "worlds": [5],
+  "masks": [0.0, 0.5],
+  "taus": [0.2, 1.0, 2.0],
+  "allow_unknown": [true, false],
+  "n_people": 48,
+  "exception_rate": 0.15,
+  "samples": 3
+}

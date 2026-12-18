@@ -32,10 +32,11 @@ def item_rows(samples: list[dict], cfg: dict) -> list[dict]:
     """One row per (model, world, mask, tau, person): modal answer, agreement, oracle labels."""
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for s in samples:
-        groups[(s["model"], s["world"], s["mask"], s["tau"], s["person"])].append(s)
+        groups[(s["model"], s["world"], s["mask"], s["tau"], s.get("allow_unknown", True),
+                s["person"])].append(s)
     contexts = {}
     rows = []
-    for (model, world, mask, tau, person), ss in sorted(groups.items(), key=lambda kv: str(kv[0])):
+    for (model, world, mask, tau, allow, person), ss in sorted(groups.items(), key=lambda kv: str(kv[0])):
         if (world, mask) not in contexts:
             ctx = build_context(world, mask, cfg["n_people"], cfg["exception_rate"])
             contexts[(world, mask)] = {it.person: it for it in ctx.items}
@@ -46,7 +47,8 @@ def item_rows(samples: list[dict], cfg: dict) -> list[dict]:
         modal = next(a for a in ANSWERS if counts.get(a, 0) == top)
         answered = modal != UNKNOWN
         rows.append({
-            "model": model, "world": world, "mask": mask, "tau": tau, "person": person,
+            "model": model, "world": world, "mask": mask, "tau": tau, "allow_unknown": allow,
+            "person": person,
             "kind": item.kind, "exception": item.exception, "n": len(ss),
             "answer": modal, "answered": answered,
             "confidence": top / len(ss),
@@ -159,14 +161,14 @@ def gate_violation(rows, rng) -> dict:
 def ensemble(rows, models, cfg) -> dict:
     by = defaultdict(dict)
     for x in rows:
-        by[(x["world"], x["mask"], x["person"])][x["model"]] = x
+        by[(x["world"], x["mask"], x["allow_unknown"], x["person"])][x["model"]] = x
     keys = sorted(k for k, v in by.items() if len(v) == len(models))
     if len(models) < 2 or len(keys) < 2:
         return {"evaluable": False}
     code = {a: i for i, a in enumerate(ANSWERS)}
     ctxs = {}
     truth = []
-    for w, m, p in keys:
+    for w, m, _, p in keys:
         if (w, m) not in ctxs:
             ctxs[(w, m)] = {it.person: it for it in
                              build_context(w, m, cfg["n_people"], cfg["exception_rate"]).items}
@@ -249,29 +251,103 @@ def claims_for_model(rows, cfg, rng) -> list[dict]:
     return out
 
 
+def claims_e7b(rows, cfg, rng) -> list[dict]:
+    """Round 2: forced-guess factor, wider temperatures, abstention kept apart from error."""
+    taus, masks = sorted(cfg["taus"]), sorted(cfg["masks"])
+    t_lo, t_mid, t_hi = taus[0], taus[len(taus) // 2], taus[-1]
+    m_lo, m_hi = masks[0], masks[-1]
+    forced = [x for x in rows if not x["allow_unknown"]]
+    out = []
+
+    def pair(cond_a, cond_b, stat):
+        return _paired_keyed(rows, cond_a, cond_b, stat, rng)
+
+    v = pair(lambda x: not x["allow_unknown"] and x["tau"] == t_mid and x["kind"] == "inference",
+             lambda x: x["allow_unknown"] and x["tau"] == t_mid and x["kind"] == "inference", _acc)
+    out.append(_claim("E7b-C1", "H1", f"Forcing a guess raises accuracy on inference items (tau={t_mid}): "
+                      "the model can make the leap it otherwise declines", *v, v[1] > 0))
+    for cid, name, label in (("E7b-C2a", "intuition", "intuition_rate"),
+                             ("E7b-C2b", "hallucination", "hallucination_rate")):
+        v = pair(lambda x: not x["allow_unknown"] and x["tau"] == t_mid,
+                 lambda x: x["allow_unknown"] and x["tau"] == t_mid, lambda r, k=label: _labels(r)[k])
+        out.append(_claim(cid, "H1", f"Forcing a guess raises the {name} rate (tau={t_mid}); C2a and C2b "
+                          "together: both come from the same leap", *v, v[1] > 0))
+    v = _paired(forced, lambda x: x["tau"] == t_hi and x["mask"] == m_lo,
+                lambda x: x["tau"] == t_lo and x["mask"] == m_lo, _serr, rng)
+    out.append(_claim("E7b-C3", "H1", f"Forced guesses: raising temperature {t_lo}->{t_hi} raises sample "
+                      f"error (mask {m_lo})", *v, v[1] > 0))
+    v = _paired(forced, lambda x: x["tau"] == t_lo, lambda x: x["tau"] == t_hi, _hall, rng)
+    out.append(_claim("E7b-C4", "H1", f"Forced guesses: hallucination rate is lower at tau={t_hi} than "
+                      f"{t_lo} (synthetic E1 direction)", *v, v[1] > 0))
+    complete = [x for x in forced if x["mask"] == m_lo and x["tau"] == t_lo and x["kind"] != "unsupported"]
+    v = _bootstrap(complete, lambda r: 1 - _acc(r), rng)
+    out.append(_claim("E7b-C5", "H2", "Forced guesses with every needed fact present (mask 0, tau low): "
+                      "the modal answer still errs (no abstentions to inflate the error)", *v, v[1] > 0))
+    v = _paired(forced, lambda x: x["tau"] == t_mid and x["mask"] == m_lo,
+                lambda x: x["tau"] == t_mid and x["mask"] == m_hi, _acc, rng)
+    out.append(_claim("E7b-C6", "H2", f"Forced guesses: masking {m_hi} lowers accuracy at tau={t_mid}",
+                      *v, v[1] > 0))
+    mid = [x for x in forced if x["tau"] == t_mid]
+    v = _bootstrap(mid, _auroc_gap, rng)
+    out.append(_claim("E7b-C7", "H1", f"Forced guesses, novel items (tau={t_mid}): grounding separates "
+                      "correct answers better than agreement confidence", *v, v[1] > 0))
+    g = gate_violation(mid, rng)
+    out.append(_claim("E7b-C8", "H3", f"Forced guesses: precision gate mean unconditional violation share "
+                      f"over alpha {GATE_ALPHAS} <= {C3_LIMIT}", g["mean_violation_share"], float("nan"),
+                      float("nan"), g["mean_violation_share"] <= C3_LIMIT))
+    out[-1]["gate"] = g
+    return out
+
+
+def _paired_keyed(rows, cond_a, cond_b, stat, rng):
+    """Like _paired, but pairs rows across the abstention factor by (world, mask, person)."""
+    def key(x):
+        return (x["world"], x["mask"], x["person"])
+    a = {key(x): x for x in rows if cond_a(x)}
+    b = {key(x): x for x in rows if cond_b(x)}
+    keys = sorted(a.keys() & b.keys())
+    if not keys:
+        return float("nan"), float("nan"), float("nan")
+    ra, rb = [a[k] for k in keys], [b[k] for k in keys]
+    est = stat(ra) - stat(rb)
+    boots = []
+    for _ in range(N_BOOT):
+        idx = rng.integers(len(keys), size=len(keys))
+        boots.append(stat([ra[i] for i in idx]) - stat([rb[i] for i in idx]))
+    boots = np.asarray(boots, float)
+    boots = boots[np.isfinite(boots)]
+    lo, hi = np.quantile(boots, [0.025, 0.975]) if boots.size else (float("nan"),) * 2
+    return float(est), float(lo), float(hi)
+
+
 def analyse(samples: list[dict], cfg: dict, seed: int = 0) -> dict:
     rng = np.random.default_rng(seed)
     rows = item_rows(samples, cfg)
+    round2 = cfg.get("claims") == "e7b"
     models = [m for m in cfg["models"] if any(x["model"] == m for x in rows)]
     result = {"models": {}, "claims": {}}
     for model in models:
         mr = [x for x in rows if x["model"] == model]
         table = []
-        for tau in sorted(cfg["taus"]):
-            for mask in sorted(cfg["masks"]):
-                sub = [x for x in mr if x["tau"] == tau and x["mask"] == mask]
-                if sub:
-                    table.append({"tau": tau, "mask": mask, **summarise(sub)})
+        for allow in cfg.get("allow_unknown", [True]):
+            for tau in sorted(cfg["taus"]):
+                for mask in sorted(cfg["masks"]):
+                    sub = [x for x in mr if x["tau"] == tau and x["mask"] == mask and x["allow_unknown"] == allow]
+                    if sub:
+                        table.append({"allow_unknown": allow, "tau": tau, "mask": mask, **summarise(sub)})
         result["models"][model] = table
-        result["claims"][model] = claims_for_model(mr, cfg, rng)
+        result["claims"][model] = claims_e7b(mr, cfg, rng) if round2 else claims_for_model(mr, cfg, rng)
     t_mid = sorted(cfg["taus"])[len(cfg["taus"]) // 2]
-    ens = ensemble([x for x in rows if x["tau"] == t_mid], models, cfg)
+    ens_rows = [x for x in rows if x["tau"] == t_mid and x["allow_unknown"] == (not round2)]
+    ens = ensemble(ens_rows, models, cfg)
     result["ensemble"] = ens
+    cid = "E7b-C9" if round2 else "E7-C4"
+    scope = "Forced guesses: member" if round2 else "Member"
     if ens.get("evaluable") and ens["members"] >= 3:
-        result["ensemble_claim"] = _claim("E7-C4", "H4", "Member errors are positively correlated "
+        result["ensemble_claim"] = _claim(cid, "H4", f"{scope} errors are positively correlated "
                                           "(rho_bar > 0, so n_eff < number of models)", ens["rho_bar"],
                                           float("nan"), float("nan"), ens["rho_bar"] > 0)
     else:
-        result["ensemble_claim"] = _claim("E7-C4", "H4", "Member errors are positively correlated "
+        result["ensemble_claim"] = _claim(cid, "H4", f"{scope} errors are positively correlated "
                                           "(needs >= 3 models)", None, float("nan"), float("nan"), None)
     return result

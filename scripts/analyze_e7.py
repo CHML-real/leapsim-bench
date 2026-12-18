@@ -27,8 +27,9 @@ def summary_md(res: dict, meta: dict) -> str:
     out = ["# E7 summary (real models, local Ollama)", "",
            f"Ollama {meta.get('ollama_version')}, {meta.get('platform')}. Config: worlds {cfg['worlds']}, "
            f"masks {cfg['masks']}, temperatures {cfg['taus']}, {cfg['samples']} samples per item.", "",
-           "Claims were registered in PREREGISTRATION_E7.md before this run. Failures are reported as failures.", ""]
-    if cfg["worlds"] != [0, 1, 2, 3, 4] or cfg["samples"] < 6:
+           f"Claims were registered in {'PREREGISTRATION_E7b.md' if cfg.get('claims') == 'e7b' else 'PREREGISTRATION_E7.md'} before this run. Failures are reported as failures.", ""]
+    registered = {"e7": ([0, 1, 2, 3, 4], 6), "e7b": ([5, 6, 7, 8, 9], 5)}[cfg.get("claims", "e7")]
+    if cfg["worlds"] != registered[0] or cfg["samples"] < registered[1]:
         out += ["**Smoke run: smaller than the registered design (5 worlds, 6 samples). "
                 "The verdicts below only check the pipeline; they are not claim evaluations.**", ""]
     for model, claims in res["claims"].items():
@@ -38,11 +39,12 @@ def summary_md(res: dict, meta: dict) -> str:
             ci = "—" if c["ci95"][0] != c["ci95"][0] else f"[{fmt(c['ci95'][0])}, {fmt(c['ci95'][1])}]"
             out.append(f"| {c['id']} | {c['hypothesis']} | {c['statement']} | {fmt(c['value'])} | {ci} | "
                        f"{verdict(c['passed'])} |")
-        out += ["", "| tau | mask | accuracy | sample error | abstain | confidence | intuition | hallucination "
+        forced = len(cfg.get("allow_unknown", [True])) > 1
+        out += ["", ("| unknown allowed " if forced else "") + "| tau | mask | accuracy | sample error | abstain | confidence | intuition | hallucination "
                 "| acc lookup | acc inference | acc unsupported | AUROC conf | AUROC ground | seconds |",
-                "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+                ("| --- " if forced else "") + "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for r in res["models"][model]:
-            out.append(f"| {r['tau']} | {r['mask']} | {fmt(r['accuracy'])} | {fmt(r['sample_error'])} | "
+            out.append((f"| {'yes' if r['allow_unknown'] else 'no'} " if forced else "") + f"| {r['tau']} | {r['mask']} | {fmt(r['accuracy'])} | {fmt(r['sample_error'])} | "
                        f"{fmt(r['abstain'])} | {fmt(r['confidence'])} | {fmt(r['intuition_rate'])} | "
                        f"{fmt(r['hallucination_rate'])} | {fmt(r['accuracy_lookup'])} | "
                        f"{fmt(r['accuracy_inference'])} | {fmt(r['accuracy_unsupported'])} | "
@@ -50,7 +52,7 @@ def summary_md(res: dict, meta: dict) -> str:
                        f"{fmt(r['seconds'], 0)} |")
         out.append("")
     e, c = res["ensemble"], res["ensemble_claim"]
-    out += ["## Ensemble across models", ""]
+    out += ["## Ensemble across models" + (" (forced guesses)" if cfg.get("claims") == "e7b" else ""), ""]
     if e.get("evaluable"):
         out.append(f"{e['members']} models, {e['items']} items: rho_bar {fmt(e['rho_bar'])}, n_eff "
                    f"{fmt(e['n_eff'], 2)}, plurality accuracy {fmt(e['plurality_accuracy'])}, unanimous "

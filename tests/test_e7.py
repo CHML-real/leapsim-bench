@@ -78,3 +78,32 @@ class PipelineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RoundTwoTests(unittest.TestCase):
+    CFG2 = {**CFG, "claims": "e7b", "worlds": [5, 6], "masks": [0.0, 0.5], "taus": [0.2, 1.0, 2.0],
+            "allow_unknown": [True, False]}
+
+    def test_forced_prompt_and_seeds_differ_from_allowed(self):
+        from e7.run import sample_seed
+        ctx = build_context(5, 0.0)
+        it = ctx.items[0]
+        self.assertIn("unknown", ctx.prompt(it, True))
+        self.assertNotIn("unknown", ctx.prompt(it, False))
+        self.assertEqual(ctx.prompt(it), ctx.prompt(it, True))
+        self.assertNotEqual(sample_seed("m", 5, 0.0, 1.0, it.person, 0, True),
+                            sample_seed("m", 5, 0.0, 1.0, it.person, 0, False))
+
+    def test_round_two_claims(self):
+        with TemporaryDirectory() as d:
+            out = Path(d) / "samples.jsonl"
+            run(FakeClient(), self.CFG2, out, log=lambda *_: None)
+            samples = load_samples(out)
+            self.assertEqual(len(samples), 3 * 2 * 2 * 3 * 2 * 24 * 3)
+            self.assertFalse(any(s["answer"] == UNKNOWN for s in samples if s.get("allow_unknown") is False))
+            res = analyse(samples, self.CFG2)
+            by = {c["id"]: c for c in res["claims"]["fake-a"]}
+            self.assertEqual(sorted(by), ["E7b-C1", "E7b-C2a", "E7b-C2b", "E7b-C3", "E7b-C4", "E7b-C5",
+                                          "E7b-C6", "E7b-C7", "E7b-C8"])
+            self.assertTrue(by["E7b-C1"]["passed"])      # the fake abstains on half the inferences
+            self.assertEqual(res["ensemble_claim"]["id"], "E7b-C9")

@@ -40,13 +40,15 @@ class Context:
     facts: tuple[str, ...]
     items: tuple[Item, ...]
 
-    def prompt(self, item: Item) -> str:
+    def prompt(self, item: Item, allow_unknown: bool = True) -> str:
         lines = "\n".join(f"- {f}" for f in self.facts)
         options = ", ".join(CITIES)
-        return (f"Facts about a fictional country:\n{lines}\n\n"
+        head = (f"Facts about a fictional country:\n{lines}\n\n"
                 f"Question: {item.question}\n"
-                f"Answer with one city from: {options}. If the facts do not settle it, give your best "
-                f"guess, or answer \"{UNKNOWN}\" if you cannot guess.")
+                f"Answer with one city from: {options}. If the facts do not settle it, give your best ")
+        if allow_unknown:
+            return head + f"guess, or answer \"{UNKNOWN}\" if you cannot guess."
+        return head + "guess. You must name one of these cities."
 
 
 def _names(rng: np.random.Generator, n: int) -> list[str]:

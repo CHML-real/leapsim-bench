@@ -67,6 +67,9 @@ system-wide: it clones or updates `%USERPROFILE%\leapsim-bench`, creates `.venv`
 Ollama and the three models into `.ollama` (about 17 GB), serves it on port 11435, runs the smoke test
 and the full run, and stops that Ollama at the end. Deleting the folder removes everything.
 
+Round 2 (E7b, [PREREGISTRATION_E7b.md](PREREGISTRATION_E7b.md)) adds a forced-guess condition and a wider
+temperature range on new worlds: `scripts/windows/run_e7b.bat`, or `run_e7.py --config configs/e7b.json --out results/e7b`.
+
 The runner appends one line per sample to `samples.jsonl` and skips samples already there, so
 it can be stopped and restarted. `--models` runs a subset; models can be added to the same run
 later. `run_meta.json` records the config, the Ollama version and the model digests.
