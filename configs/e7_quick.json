@@ -1,0 +1,10 @@
+{
+  "description": "E7 smoke test: 1 world, 2 masks, 3 temperatures, 4 samples; checks the setup, not a result",
+  "models": ["qwen2.5:7b"],
+  "worlds": [0],
+  "masks": [0.0, 0.5],
+  "taus": [0.2, 0.7, 1.2],
+  "n_people": 48,
+  "exception_rate": 0.15,
+  "samples": 4
+}

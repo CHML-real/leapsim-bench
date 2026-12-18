@@ -50,6 +50,22 @@ them with the current runners to use them in the current summary.
 Run the workflow regression tests with `python -m unittest discover -s tests -v` after installing
 the locked dependencies.
 
+## E7: real models on your own GPU
+
+E7 runs the same hypotheses on real language models served locally by [Ollama](https://ollama.com).
+The claims and analysis are fixed in [PREREGISTRATION_E7.md](PREREGISTRATION_E7.md).
+
+```bash
+ollama pull qwen2.5:7b && ollama pull llama3.1:8b && ollama pull gemma2:9b   # each fits in 12 GB VRAM
+python scripts/run_e7.py --config configs/e7_quick.json --out results/e7_quick   # smoke test, ~1,150 requests
+python scripts/run_e7.py                         # full run -> results/e7/ (12,960 requests per model, resumable)
+python scripts/analyze_e7.py                     # -> results/e7/results.json and SUMMARY.md
+```
+
+The runner appends one line per sample to `samples.jsonl` and skips samples already there, so
+it can be stopped and restarted. `--models` runs a subset; models can be added to the same run
+later. `run_meta.json` records the config, the Ollama version and the model digests.
+
 ## Layout
 
 | Path | Content |
@@ -60,6 +76,8 @@ the locked dependencies.
 | `results/seeds30/` | baseline world, seeds 0–29 |
 | `results/sweep/` | one file per configuration and `claims_matrix.json` |
 | `results/e6b_ablation/` | E6b with and without temperature-calibrated MDL gains |
+| `e7/`, `configs/e7*.json` | E7 task world, Ollama client, runner and analysis |
+| `results/e7/` | E7 samples and results (written on your machine) |
 | `tests/` | regression tests for result reuse and the summary |
 | `hf/README.md` | dataset card for the Hugging Face copy |
 | `.github/workflows/hf-upload.yml` | manual upload of `results/`, `configs/` and `requirements.txt` to Hugging Face (secret `HF_TOKEN`) |
